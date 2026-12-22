@@ -25,8 +25,7 @@ SPEC parsing and frame loading belong to CXD; QoraGeom keeps the diffractometer 
 The target layout is `cxd.io` (the SPEC parser, `geometry_from_spec`, the frame loaders and
 `positions`, with the extra `cxd[io]`) and `cxd.viz` (the pyvista, vtk and matplotlib views, with
 the extra `cxd[viz]`). The core imports neither. No compatibility re-exports are planned for the
-old paths. Until the move, the readers still come from `qorageom.spec` and `qorageom.io` (see
-Known gaps).
+old paths. `cxd.io` is in place; `cxd.viz` is not yet (see Known gaps).
 
 ## Non-goals
 
@@ -38,8 +37,8 @@ Known gaps).
 
 ## Dependencies
 
-Allowed at runtime: numpy, scipy, scikit-learn and qorageom. pandas is used only by `core.spec`
-and belongs with the readers. matplotlib and pyvista are allowed only in the viewer modules.
+Allowed at runtime: numpy, scipy, scikit-learn and qorageom. pandas is used only by `cxd.io.spec`
+and comes with `cxd[io]`. matplotlib and pyvista are allowed only in the viewer modules.
 
 Never imported by the package:
 
@@ -74,8 +73,7 @@ until the mark goes.
 - Arrays are `(frame, y, x)`: rocking first, then detector rows and columns.
 - Angles in degrees, sample-detector distance and pixel size in mm, q in 1/Å with 2π included.
 - When a result changes, the old function stays with a `DeprecationWarning` (`correct_rocking`),
-  so earlier analyses can be reproduced. The old import path
-  `cxd.core.spec` still forwards with a warning and goes when the planned boundary is in place.
+  so earlier analyses can be reproduced.
 - Each function that takes or returns a mask states its polarity in its docstring until the
   polarity is unified.
 - Test data is synthetic and seeded (`examples/synthetic_scan.py`).
@@ -91,10 +89,6 @@ until the mark goes.
 
 ## Known gaps
 
-- Readers not moved yet: the SPEC parser, `geometry_from_spec` and the frame loaders are still in
-  `qorageom.spec` and `qorageom.io`; `cxd.core.spec` re-exports the parser, and `scripts/`, the
-  notebooks and `tests/test_pipeline.py` import them from QoraGeom. There is no `cxd.io` or
-  `cxd[io]` yet.
 - Viewers not split yet: the views sit in `core.visualize` and `mapping/*_view.py`, and pyvista and
   matplotlib are runtime dependencies. There is no `cxd.viz` or `cxd[viz]` yet.
 
