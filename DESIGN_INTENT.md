@@ -32,7 +32,7 @@ Known gaps).
 
 - Diffractometer geometry and q of a detector pixel: these are QoraGeom's.
 - Phase retrieval: QoraPhase does it; CXD only prepares its input (`to_qoraphase`).
-- Plots that need only a SPEC file: splotter (`cxd.gam_del` is a shim that points there).
+- Plots that need only a SPEC file: splotter.
 - A beamline data-reduction pipeline: QoraFlow.
 - Measured data in the repository.
 
@@ -74,9 +74,8 @@ until the mark goes.
 - Arrays are `(frame, y, x)`: rocking first, then detector rows and columns.
 - Angles in degrees, sample-detector distance and pixel size in mm, q in 1/Å with 2π included.
 - When a result changes, the old function stays with a `DeprecationWarning` (`correct_rocking`),
-  so earlier analyses can be reproduced. The old import paths that still forward with a warning
-  (`cxd.core.spec`, `cxd.gam_del`, the plot names once in `mapping.profiles`) go when the planned
-  boundary is in place.
+  so earlier analyses can be reproduced. The old import path
+  `cxd.core.spec` still forwards with a warning and goes when the planned boundary is in place.
 - Each function that takes or returns a mask states its polarity in its docstring until the
   polarity is unified.
 - Test data is synthetic and seeded (`examples/synthetic_scan.py`).
