@@ -121,7 +121,7 @@ Plots that need only a SPEC file (rocking curves, FWHM vs Q, gamma/delta check, 
 
 - [docs/index.md](docs/index.md): the overview the documentation site builds from, with a first run of its own.
 - [docs/perf.md](docs/perf.md): time and memory of the regridding step on synthetic volumes.
-- [QoraGeom](https://github.com/NaNIsaac/QoraGeom): the SPEC parser, frame loaders and diffractometer geometry CXD builds on.
+- [QoraGeom](https://github.com/NaNIsaac/QoraGeom): the diffractometer geometry and q of a detector pixel CXD builds on; it reads no files.
 - [QoraPhase](https://github.com/NaNIsaac/QoraPhase): phase retrieval, for the handoff described in [Quick start](#quick-start).
 
 ## Responsibility boundary
