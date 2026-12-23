@@ -16,9 +16,7 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Physics",
 ]
 dependencies = [
-    "matplotlib>=3.10.8",
     "numpy>=2.4.4",
-    "pyvista[colormaps]>=0.47.3",
     "qorageom>=0.1.0",
     "scikit-learn>=1.8.0",
     "scipy>=1.17.1",
@@ -27,6 +25,8 @@ dependencies = [
 [project.optional-dependencies]
 # cxd.io: SPEC positions as a DataFrame, TIFF and HDF5 frames
 io = ["h5py>=3.12", "pandas>=3.0.2", "tifffile>=2026.4.11"]
+# cxd.viz: the matplotlib, pyvista and vtk views
+viz = ["matplotlib>=3.10.8", "pyvista[colormaps]>=0.47.3", "vtk>=9.4"]
 
 [project.urls]
 Homepage = "https://github.com/NaNIsaac/CXD"
@@ -42,6 +42,7 @@ build-backend = "uv_build"
 dev = [
     "h5py>=3.12",
     "ipykernel>=7.2.0",
+    "matplotlib>=3.10.8",
     "pytest>=9.0.3",
     "pyvista[jupyter]>=0.47.3",
     "qoraphase>=0.2",
@@ -76,9 +77,9 @@ extend-select = ["I", "UP", "B"]
 "scripts/streak_profiles.py" = ["RUF059"]
 "src/cxd/core/statistics.py" = ["I001"]
 "src/cxd/core/transform.py" = ["RUF059"]
-"src/cxd/mapping/orientation_view.py" = ["I001"]
-"src/cxd/mapping/profiles_view.py" = ["B905", "RUF059"]
-"src/cxd/mapping/vtk_view.py" = ["B007", "I001"]
 "src/cxd/twin_finder.py" = ["I001"]
+"src/cxd/viz/orientation.py" = ["I001"]
+"src/cxd/viz/profiles.py" = ["B905", "RUF059"]
+"src/cxd/viz/streaks.py" = ["B007", "I001"]
 "tests/conftest.py" = ["I001"]
 "tests/test_mapping.py" = ["I001", "RUF059"]

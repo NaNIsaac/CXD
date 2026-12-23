@@ -14,8 +14,9 @@ facet directions, and sorts reconstructed amplitudes into true and twin-image gr
 - `cxd.mapping`: the (cos θ, φ) histogram and DBSCAN streak directions (`spherical`, `analysis`),
   thick line profiles (`profiles`), isotropic q resampling and the orientation map (`qspace`).
 - `cxd.twin_finder`: true and twin groups by FFT cross-correlation and KMeans.
-- Viewers: `core.visualize`, `mapping.profiles_view`, `mapping.orientation_view`,
-  `mapping.vtk_view`.
+- `cxd.viz`: the viewers, in `qspace` (pyvista q-space volume), `profiles` (matplotlib line
+  profiles), `orientation` (Lambert projection and pyvista orientations) and `streaks` (vtk render).
+  Extra `cxd[viz]`.
 - `scripts/` and `examples/`: command-line workflows and the synthetic scan. They are not part of
   the package.
 
@@ -24,8 +25,8 @@ facet directions, and sorts reconstructed amplitudes into true and twin-image gr
 SPEC parsing and frame loading belong to CXD; QoraGeom keeps the diffractometer geometry only.
 The target layout is `cxd.io` (the SPEC parser, `geometry_from_spec`, the frame loaders and
 `positions`, with the extra `cxd[io]`) and `cxd.viz` (the pyvista, vtk and matplotlib views, with
-the extra `cxd[viz]`). The core imports neither. No compatibility re-exports are planned for the
-old paths. `cxd.io` is in place; `cxd.viz` is not yet (see Known gaps).
+the extra `cxd[viz]`). The core imports neither. There are no compatibility re-exports for the
+old paths. Both layers are in place.
 
 ## Non-goals
 
@@ -38,7 +39,7 @@ old paths. `cxd.io` is in place; `cxd.viz` is not yet (see Known gaps).
 ## Dependencies
 
 Allowed at runtime: numpy, scipy, scikit-learn and qorageom. pandas is used only by `cxd.io.spec`
-and comes with `cxd[io]`. matplotlib and pyvista are allowed only in the viewer modules.
+and comes with `cxd[io]`. matplotlib, pyvista and vtk are allowed only in `cxd.viz` and come with `cxd[viz]`.
 
 Never imported by the package:
 
@@ -53,8 +54,8 @@ Never imported by the package:
 `scripts` dependency group.
 
 `tests/test_import_boundary.py` checks these rules: no numerical module loads a viewer library,
-none loads the SPEC parser, the package never loads qoraphase, and every runtime dependency is
-imported by the package. Known gaps are marked `xfail(strict=True)`, so a fix turns the test red
+none loads `cxd.io` or `cxd.viz` or the SPEC parser, the package never loads qoraphase, every runtime
+dependency is imported by the package, and every `cxd[viz]` dependency is imported by `cxd.viz`. Known gaps are marked `xfail(strict=True)`, so a fix turns the test red
 until the mark goes.
 
 ## Boundaries to sibling libraries
@@ -89,14 +90,7 @@ until the mark goes.
 
 ## Known gaps
 
-- Viewers not split yet: the views sit in `core.visualize` and `mapping/*_view.py`, and pyvista and
-  matplotlib are runtime dependencies. There is no `cxd.viz` or `cxd[viz]` yet.
-
 - Mask polarity: `core.handoff` uses `True` = unusable, `mapping.qspace` uses `True` = kept
   ([#25](https://github.com/NaNIsaac/CXD/issues/25)).
-- `core.visualize` imports pyvista at import time inside the `core` package
-  ([#26](https://github.com/NaNIsaac/CXD/issues/26)).
-- `mapping.vtk_view` imports vtk, which is not declared and arrives through pyvista
-  ([#27](https://github.com/NaNIsaac/CXD/issues/27)).
 - `rocking`, `transform` and `qspace` load `qorageom.spec` through the `qorageom` package init
   (the strict xfails in `tests/test_import_boundary.py`).

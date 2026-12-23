@@ -7,9 +7,9 @@ from scipy.ndimage import center_of_mass, gaussian_filter
 
 from cxd.io.frames import load_mat
 from cxd.mapping.profiles import get_symmetric_profiles
-from cxd.mapping.profiles_view import plot_origin_style
 from cxd.mapping.spherical import extract_peak_from_2d_map, map2spherical
-from cxd.mapping.vtk_view import vtk_visualize_cxd
+from cxd.viz.profiles import plot_origin_style
+from cxd.viz.streaks import vtk_visualize_cxd
 
 
 def main():
