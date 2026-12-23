@@ -92,5 +92,3 @@ until the mark goes.
 
 - Mask polarity: `core.handoff` uses `True` = unusable, `mapping.qspace` uses `True` = kept
   ([#25](https://github.com/NaNIsaac/CXD/issues/25)).
-- `rocking`, `transform` and `qspace` load `qorageom.spec` through the `qorageom` package init
-  (the strict xfails in `tests/test_import_boundary.py`).
