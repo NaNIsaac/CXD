@@ -98,5 +98,3 @@ until the mark goes.
   ([#26](https://github.com/NaNIsaac/CXD/issues/26)).
 - `mapping.vtk_view` imports vtk, which is not declared and arrives through pyvista
   ([#27](https://github.com/NaNIsaac/CXD/issues/27)).
-- `rocking`, `transform` and `qspace` load `qorageom.spec` through the `qorageom` package init
-  (the strict xfails in `tests/test_import_boundary.py`).

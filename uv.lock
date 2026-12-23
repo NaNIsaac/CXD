@@ -2239,7 +2239,7 @@ wheels = [
 [[package]]
 name = "qorageom"
 version = "0.1.0"
-source = { git = "https://github.com/NaNIsaac/QoraGeom#27f6cf93b9b4b9f2e3e4a9d4173793a21c131c11" }
+source = { git = "https://github.com/NaNIsaac/QoraGeom#0a4f1338ac15a0c006f8ffde1c21b3114d52496a" }
 dependencies = [
     { name = "numpy" },
     { name = "scipy" },

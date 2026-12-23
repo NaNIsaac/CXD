@@ -1,7 +1,7 @@
 """What the numerical core loads, and whether each runtime dependency is used by the package.
 
 CXD's core computes on arrays: it should run without a 3-D viewer, a plotting library, the I/O
-layer ``cxd.io``, a SPEC parser or QoraPhase. Known gaps are ``xfail(strict=True)``, so a fix
+layer ``cxd.io``, a SPEC parser or QoraPhase. A known gap is marked ``xfail(strict=True)``, so a fix
 turns the test red and the mark has to go in the same change.
 """
 
@@ -28,8 +28,6 @@ NUMERICAL = [
     "cxd.twin_finder",
 ]
 PRESENTATION = {"matplotlib", "pyvista", "vtk"}
-# CXD modules that import qorageom, whose package init loads qorageom.spec through scan_geometry
-VIA_QORAGEOM = {"cxd.core.rocking", "cxd.core.transform", "cxd.mapping.qspace"}
 IMPORT_NAMES = {"scikit-learn": "sklearn"}
 
 
@@ -40,10 +38,6 @@ def loaded_after(module: str) -> set[str]:
         [sys.executable, "-c", code], capture_output=True, text=True, check=True
     ).stdout
     return {name.split(".")[0] for name in out.split()} | set(out.split())
-
-
-def strict_xfail(reason):
-    return pytest.mark.xfail(strict=True, reason=reason)
 
 
 @pytest.mark.parametrize(
@@ -59,15 +53,7 @@ def test_numerical_module_loads_no_cxd_io(module):
     assert not loaded_after(module) & {"cxd.io", "cxd.io.spec", "cxd.io.frames"}
 
 
-@pytest.mark.parametrize(
-    "module",
-    [
-        pytest.param(m, marks=strict_xfail("import qorageom loads qorageom.spec"))
-        if m in VIA_QORAGEOM
-        else m
-        for m in NUMERICAL
-    ],
-)
+@pytest.mark.parametrize("module", NUMERICAL)
 def test_numerical_module_loads_no_spec_parser(module):
     assert "qorageom.spec" not in loaded_after(module)
 
