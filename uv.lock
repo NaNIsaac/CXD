@@ -505,9 +505,7 @@ name = "cxd"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "matplotlib" },
     { name = "numpy" },
-    { name = "pyvista", extra = ["colormaps"] },
     { name = "qorageom" },
     { name = "scikit-learn" },
     { name = "scipy" },
@@ -519,11 +517,17 @@ io = [
     { name = "pandas" },
     { name = "tifffile" },
 ]
+viz = [
+    { name = "matplotlib" },
+    { name = "pyvista", extra = ["colormaps"] },
+    { name = "vtk" },
+]
 
 [package.dev-dependencies]
 dev = [
     { name = "h5py" },
     { name = "ipykernel" },
+    { name = "matplotlib" },
     { name = "pytest" },
     { name = "pyvista", extra = ["jupyter"] },
     { name = "qoraphase" },
@@ -538,21 +542,23 @@ scripts = [
 [package.metadata]
 requires-dist = [
     { name = "h5py", marker = "extra == 'io'", specifier = ">=3.12" },
-    { name = "matplotlib", specifier = ">=3.10.8" },
+    { name = "matplotlib", marker = "extra == 'viz'", specifier = ">=3.10.8" },
     { name = "numpy", specifier = ">=2.4.4" },
     { name = "pandas", marker = "extra == 'io'", specifier = ">=3.0.2" },
-    { name = "pyvista", extras = ["colormaps"], specifier = ">=0.47.3" },
+    { name = "pyvista", extras = ["colormaps"], marker = "extra == 'viz'", specifier = ">=0.47.3" },
     { name = "qorageom", git = "https://github.com/NaNIsaac/QoraGeom" },
     { name = "scikit-learn", specifier = ">=1.8.0" },
     { name = "scipy", specifier = ">=1.17.1" },
     { name = "tifffile", marker = "extra == 'io'", specifier = ">=2026.4.11" },
+    { name = "vtk", marker = "extra == 'viz'", specifier = ">=9.4" },
 ]
-provides-extras = ["io"]
+provides-extras = ["io", "viz"]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "h5py", specifier = ">=3.12" },
     { name = "ipykernel", specifier = ">=7.2.0" },
+    { name = "matplotlib", specifier = ">=3.10.8" },
     { name = "pytest", specifier = ">=9.0.3" },
     { name = "pyvista", extras = ["jupyter"], specifier = ">=0.47.3" },
     { name = "qoraphase", specifier = ">=0.2" },

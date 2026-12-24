@@ -4,7 +4,7 @@ from pathlib import Path
 from cxd.io.frames import load_mat
 from scipy import ndimage
 
-from cxd.mapping.orientation_view import (
+from cxd.viz.orientation import (
     plot_3d_pattern_with_orientations,
     plot_full_lambert_projection,
 )

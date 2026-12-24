@@ -37,7 +37,7 @@ uv run python -c "import cxd, qorageom"
 
 ## Quick start
 
-The geometry lives in [QoraGeom](https://github.com/NaNIsaac/QoraGeom) (`qorageom`), installed from git as a dependency. Reading files is the job of `cxd.io`: `cxd.io.spec` parses SPEC files (`Spec`, `SpecScan`), turns a scan header into a QoraGeom `ScanGeometry` (`geometry_from_spec`) and collects motor positions per run (`get_positions`); `cxd.io.frames` loads detector frames. `pip install cxd[io]` adds pandas, tifffile and h5py for them (a checkout's `uv sync` has them already).
+The geometry lives in [QoraGeom](https://github.com/NaNIsaac/QoraGeom) (`qorageom`), installed from git as a dependency. Reading files is the job of `cxd.io`: `cxd.io.spec` parses SPEC files (`Spec`, `SpecScan`), turns a scan header into a QoraGeom `ScanGeometry` (`geometry_from_spec`) and collects motor positions per run (`get_positions`); `cxd.io.frames` loads detector frames. `pip install cxd[io]` adds pandas, tifffile and h5py for them (a checkout's `uv sync` has them already). The viewers are in `cxd.viz`; `pip install cxd[viz]` adds matplotlib, pyvista and vtk for them.
 
 No measured data ships with the repo. `examples/synthetic_scan.py` writes a synthetic rocking scan to `examples/data/`: a SPEC file (`synthetic.spec`, scan 1), its TIFF frames (`S0001/`) and the ROI stack as `.mat` (`scan_0001.mat`). The notebooks and the examples below use it.
 
@@ -60,7 +60,7 @@ Regrid a rocking scan into q-space and view it:
 
 ```python
 from cxd.core.rocking import map_rocking_scan
-from cxd.core.visualize import visualize_q_space_vtk
+from cxd.viz.qspace import visualize_q_space_vtk
 
 # frames (frame, y, x); thetas per frame and delta, gamma in degrees; sdd, pixel in mm
 m = map_rocking_scan(frames, thetas, delta, gamma, (frame0, y0, x0), sdd, pixel, energy_kev)
@@ -153,16 +153,16 @@ All test data is **synthetic**; no measured data ships with the repository.
 - `src/cxd/core/rocking.py` - rocking scan to q with the detector angles (QoraGeom), binned with edges
 - `src/cxd/core/transform.py` - `correct_rocking`, kept for reproducing earlier results
 - `src/cxd/core/handoff.py` - `to_qoraphase`: detector-frame crop and mask for QoraPhase
-- `src/cxd/core/visualize.py` - PyVista 3D q-space viewer
 - `src/cxd/mapping/spherical.py` - (cos θ, φ) histogram around the CoM, DBSCAN streak directions
 - `src/cxd/mapping/profiles.py` - thick line profiles along paired opposite directions
-- `src/cxd/mapping/profiles_view.py` - matplotlib plots of those profiles
-- `src/cxd/mapping/vtk_view.py` - VTK render of the pattern in reciprocal-space coordinates
 - `src/cxd/mapping/qspace.py` - isotropic q resampling, central-peak mask, r²-weighted θ/φ orientation map, local-max peaks
-- `src/cxd/mapping/orientation_view.py` - Lambert projection and PyVista 3D view of the orientations
 - `src/cxd/twin_finder.py` - split reconstructed amplitudes into true/twin groups (FFT cross-correlation + KMeans)
 - `src/cxd/io/spec.py` - SPEC parser, `geometry_from_spec` (scan header to a QoraGeom `ScanGeometry`), `get_positions`
 - `src/cxd/io/frames.py` - `load_mat`, `load_tif_stack`, `load_h5`
+- `src/cxd/viz/qspace.py` - PyVista 3D q-space viewer
+- `src/cxd/viz/profiles.py` - matplotlib plots of the line profiles
+- `src/cxd/viz/streaks.py` - VTK render of the pattern in reciprocal-space coordinates
+- `src/cxd/viz/orientation.py` - Lambert projection and PyVista 3D view of the orientations
 - `scripts/` - `prep_frames`, `analyze_raw`, `streak_profiles`, `orientation_map`, `bench_rsm`
 
 ## Tests

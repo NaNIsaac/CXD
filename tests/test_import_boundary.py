@@ -54,6 +54,11 @@ def test_numerical_module_loads_no_cxd_io(module):
 
 
 @pytest.mark.parametrize("module", NUMERICAL)
+def test_numerical_module_loads_no_cxd_viz(module):
+    assert not any(name.startswith("cxd.viz") for name in loaded_after(module))
+
+
+@pytest.mark.parametrize("module", NUMERICAL)
 def test_numerical_module_loads_no_spec_parser(module):
     assert "qorageom.spec" not in loaded_after(module)
 
@@ -89,3 +94,30 @@ def runtime_dependencies() -> list[str]:
 @pytest.mark.parametrize("dist", runtime_dependencies())
 def test_runtime_dependency_is_imported_by_the_package(dist):
     assert IMPORT_NAMES.get(dist, dist) in package_imports()
+
+
+def viz_dependencies() -> list[str]:
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    return [
+        dep.split("[")[0].split(">")[0].split("=")[0].strip()
+        for dep in project["optional-dependencies"]["viz"]
+    ]
+
+
+@pytest.mark.parametrize("dist", viz_dependencies())
+def test_viz_dependency_is_imported_by_cxd_viz(dist):
+    imported = set()
+    for path in (PACKAGE / "viz").glob("*.py"):
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            if isinstance(node, ast.Import):
+                imported.update(a.name.split(".")[0] for a in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
+                imported.add(node.module.split(".")[0])
+    assert IMPORT_NAMES.get(dist, dist) in imported
+
+
+@pytest.mark.parametrize("module", ["qspace", "profiles", "orientation", "streaks"])
+def test_viz_module_imports(module):
+    pytest.importorskip("matplotlib")
+    pytest.importorskip("pyvista")
+    __import__(f"cxd.viz.{module}")
