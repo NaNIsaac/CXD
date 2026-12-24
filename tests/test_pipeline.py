@@ -101,7 +101,7 @@ def test_rejects_a_stack_in_mat_axis_order(scan_dir, scan):
 
 
 def test_rejects_an_inverted_mask(stack):
-    kept = np.ones(stack.shape, bool)  # cxd.mapping.qspace polarity: True = kept
+    kept = np.ones(stack.shape, bool)  # a mask meant as True = kept
     kept[:, :, :8] = False
     with pytest.raises(ValueError, match="mask polarity"):
         to_qoraphase(stack, 32, bad=kept, center=(24, 128, 128))
