@@ -75,8 +75,7 @@ until the mark goes.
 - Angles in degrees, sample-detector distance and pixel size in mm, q in 1/Å with 2π included.
 - When a result changes, the old function stays with a `DeprecationWarning` (`correct_rocking`),
   so earlier analyses can be reproduced.
-- Each function that takes or returns a mask states its polarity in its docstring until the
-  polarity is unified.
+- A mask passed to or returned by a public function has `True` = unusable (QoraPhase's polarity).
 - Test data is synthetic and seeded (`examples/synthetic_scan.py`).
 
 ## Criteria for a new feature
@@ -90,5 +89,4 @@ until the mark goes.
 
 ## Known gaps
 
-- Mask polarity: `core.handoff` uses `True` = unusable, `mapping.qspace` uses `True` = kept
-  ([#25](https://github.com/NaNIsaac/CXD/issues/25)).
+None open.

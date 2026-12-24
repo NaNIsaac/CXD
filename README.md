@@ -100,7 +100,7 @@ result = qp.CDI(intensity=intensity, mask=mask).reconstruct(recipe)
 | Negative / NaN / Inf | allowed in `stack` | masked by `to_qoraphase`, not clipped |
 | Coordinates | `offset` = first voxel of the crop in `stack` | none; the voxels stay detector-frame |
 
-`cxd.mapping.qspace` uses the opposite mask polarity (`True` = kept). The reciprocal-space basis
+The reciprocal-space basis
 of the detector-frame voxels (from the SPEC geometry, e.g. QoraGeom) is not computed here and has
 to be kept with the result to map the reconstruction to lab or sample axes.
 `tests/test_handoff.py` reconstructs a synthetic scan through this path.

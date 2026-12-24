@@ -85,8 +85,8 @@ def extract_orientation_map(q_imgs, com, r_mask, num_theta=180, num_phi=360):
     z, y, x = np.ogrid[: q_imgs.shape[0], : q_imgs.shape[1], : q_imgs.shape[2]]
     r_dist = np.sqrt((z - com[0]) ** 2 + (y - com[1]) ** 2 + (x - com[2]) ** 2)
 
-    mask = r_dist > r_mask
-    valid_z, valid_y, valid_x = np.where(mask & (q_imgs > 0))
+    outside_core = r_dist > r_mask
+    valid_z, valid_y, valid_x = np.where(outside_core & (q_imgs > 0))
     intensities = q_imgs[valid_z, valid_y, valid_x]
 
     dz, dy, dx = valid_z - com[0], valid_y - com[1], valid_x - com[2]

@@ -2,8 +2,7 @@
 
 QoraPhase takes a centre-origin intensity (index ``n // 2`` is q=0) and a mask where
 ``True`` is an unusable pixel. It rejects NaN/Inf even at masked pixels, so those are
-zero-filled here. Note that ``cxd.mapping.qspace`` uses the opposite polarity
-(``True`` = kept).
+zero-filled here.
 
 The stack stays in detector frame, ``(frame, y, x)``, without interpolation: no
 q-space regridding happens here, so the reciprocal-space basis of the cropped
@@ -67,7 +66,7 @@ def to_qoraphase(
 
     crop = tuple(slice(o, o + n) for o, n in zip(offset, shape, strict=True))
     mask = invalid[crop]
-    # cxd.mapping.qspace masks are True = kept; passed here they mark most voxels bad
+    # a mask meant as True = kept would mark most voxels bad
     if mask.mean() > 0.5:
         raise ValueError(
             f"{mask.mean():.0%} of the crop is marked unusable; check the mask "
